@@ -3,7 +3,7 @@ import std;
 import .internal.tree;
 struct Field { name: const u8[:], kind: const u8[:], required: bool, nullable: bool }
 struct Bound { present: bool, is_null: bool, start: i64, stop: i64 }
-fn bind_diagnostic(rc: i64) -> const u8[:] { if rc == 6 { return "type mismatch"; } if rc == 7 { return "required field missing"; } if rc == 8 { return "invalid schema"; } return tree::message(rc); }
+inline fn bind_diagnostic(rc: i64) -> const u8[:] { if rc == 6 { return "type mismatch"; } if rc == 7 { return "required field missing"; } if rc == 8 { return "invalid schema"; } return tree::message(rc); }
 fn accepts(kind: const u8[:], c: u8) -> bool {
     if kind == "object" { return c == 123; } if kind == "array" { return c == 91; }
     if kind == "string" { return c == 34; } if kind == "boolean" { return c == 116 || c == 102; }
