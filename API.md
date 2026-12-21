@@ -3,8 +3,12 @@
 建议导入名为 `json_bind`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-bind_fields(input, options) -> Result
-bind_diagnostic(error) -> Diagnostic
+bind_fields(src, fields, limit, out, path, offset) -> i64
+bind_diagnostic(rc) -> const u8[:]
+raw_value(src, bound) -> const u8[:]
+as_bool(src, bound, out) -> bool
+as_i64(src, bound, out) -> bool
+decode_string(src, bound, out) -> bool
 ```
 
 | 契约 | 含义 |

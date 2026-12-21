@@ -2,6 +2,14 @@
 
 All notable changes to `k-json-bind` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `raw_value`, `as_bool`, `as_i64`, and `decode_string` typed value extractors for bound fields.
+
+### Changed
+- Eliminated intermediate `pending` buffer allocation in `bind_fields` and inlined `accepts` with single-byte dispatch.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
